@@ -1,0 +1,139 @@
+{
+  "products": [
+    {
+      "id": "ultrabook-14",
+      "name": "Ultrabook 14",
+      "category": "laptops",
+      "icon": "laptop",
+      "deal": true,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 74999,
+      "shortDescription": "14-inch aluminum laptop built for quiet all-day productivity.",
+      "specs": [
+        "14-inch anti-glare IPS display",
+        "16 GB unified memory, 512 GB NVMe SSD",
+        "Up to 12 hours battery, USB-C fast charge"
+      ]
+    },
+    {
+      "id": "probook-16",
+      "name": "ProBook Studio 16",
+      "category": "laptops",
+      "icon": "laptop",
+      "deal": false,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 109999,
+      "shortDescription": "16-inch workstation laptop for code, design, and heavy multitasking.",
+      "specs": [
+        "16-inch QHD+ color-accurate display",
+        "32 GB memory, 1 TB PCIe Gen 4 SSD",
+        "Dual Thunderbolt 4 + HDMI 2.1 ports"
+      ]
+    },
+    {
+      "id": "chromenote-13",
+      "name": "AirNote 13",
+      "category": "laptops",
+      "icon": "laptop",
+      "deal": true,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 54999,
+      "shortDescription": "Featherlight 1.1 kg everyday notebook for students and travel.",
+      "specs": [
+        "13.3-inch Full HD matte screen",
+        "8 GB memory, 256 GB SSD",
+        "Fanless silent cooling design"
+      ]
+    },
+    {
+      "id": "wireless-headphones",
+      "name": "Wireless Headphones",
+      "category": "audio",
+      "icon": "headphones",
+      "deal": true,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 12499,
+      "shortDescription": "Over-ear hybrid active noise-canceling headphones with crisp detail.",
+      "specs": [
+        "Hybrid ANC with transparency mode",
+        "40-hour wireless battery life",
+        "Multipoint Bluetooth 5.3 + USB-C audio"
+      ]
+    },
+    {
+      "id": "studio-earbuds",
+      "name": "PulseBuds Pro",
+      "category": "audio",
+      "icon": "headphones",
+      "deal": false,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 6999,
+      "shortDescription": "Compact true-wireless earbuds with adaptive noise cancellation.",
+      "specs": [
+        "Custom 11mm dynamic drivers",
+        "28 hours total with pocket charging case",
+        "IPX4 sweat and splash resistance"
+      ]
+    },
+    {
+      "id": "desk-speaker",
+      "name": "DeskSound Bar Mini",
+      "category": "audio",
+      "icon": "headphones",
+      "deal": false,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 8499,
+      "shortDescription": "Low-profile stereo speaker tuned for clean voice and music at your desk.",
+      "specs": [
+        "Single-cable USB-C power and audio",
+        "Dual full-range drivers + passive radiator",
+        "Physical volume dial with mute click"
+      ]
+    },
+    {
+      "id": "fitness-watch",
+      "name": "Fitness Watch",
+      "category": "wearables",
+      "icon": "watch",
+      "deal": true,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 18999,
+      "shortDescription": "AMOLED health and workout smartwatch with week-long battery life.",
+      "specs": [
+        "1.43-inch always-on AMOLED display",
+        "Heart-rate, SpO2, and sleep tracking",
+        "5ATM water resistance, 7-day battery"
+      ]
+    },
+    {
+      "id": "sport-band",
+      "name": "ActiveBand Lite",
+      "category": "wearables",
+      "icon": "watch",
+      "deal": false,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 4999,
+      "shortDescription": "Slim daily activity tracker with step, pace, and notification alerts.",
+      "specs": [
+        "Lightweight 22g fluoroelastomer strap",
+        "14-day battery on a single charge",
+        "100+ built-in workout modes"
+      ]
+    },
+    {
+      "id": "titan-watch",
+      "name": "TrailWatch GPS",
+      "category": "wearables",
+      "icon": "watch",
+      "deal": false,
+      "priceLabel": "From ₹[PRICE]",
+      "demoPrice": 24999,
+      "shortDescription": "Rugged dual-band GPS watch built for outdoor runs and hikes.",
+      "specs": [
+        "Dual-frequency GPS route tracking",
+        "Sapphire glass + titanium bezel",
+        "Up to 14 days typical battery life"
+      ]
+    }
+  ]
+}

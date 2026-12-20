@@ -1,0 +1,94 @@
+{
+  "questions": [
+    { "text": "hey good morning team", "expected_intent": "greeting" },
+    { "text": "yo anyone online", "expected_intent": "greeting" },
+    { "text": "helllo there", "expected_intent": "greeting" },
+    { "text": "good evning", "expected_intent": "greeting" },
+
+    { "text": "alright bye for now", "expected_intent": "goodbye" },
+    { "text": "im heading out goodbye", "expected_intent": "goodbye" },
+    { "text": "ok thats all for today", "expected_intent": "goodbye" },
+    { "text": "talk later bye", "expected_intent": "goodbye" },
+
+    { "text": "thnks for the help", "expected_intent": "thanks" },
+    { "text": "thank u very much", "expected_intent": "thanks" },
+    { "text": "awesome appreciate your help", "expected_intent": "thanks" },
+    { "text": "cheers mate that was helpful", "expected_intent": "thanks" },
+
+    { "text": "what gadgets can i buy here", "expected_intent": "products" },
+    { "text": "do you carry monitors or ssds", "expected_intent": "products" },
+    { "text": "show me available laptops", "expected_intent": "products" },
+    { "text": "which headphones do you sell", "expected_intent": "products" },
+
+    { "text": "how much is the pulsewatch", "expected_intent": "pricing" },
+    { "text": "what does keycraft keyboard cost", "expected_intent": "pricing" },
+    { "text": "price of voltcharge charger", "expected_intent": "pricing" },
+    { "text": "do you match lower prices", "expected_intent": "pricing" },
+
+    { "text": "where is my package right now", "expected_intent": "order_status" },
+    { "text": "can i check my order status", "expected_intent": "order_status" },
+    { "text": "my shipment hasnt arrived yet", "expected_intent": "order_status" },
+    { "text": "how do i track my purchase", "expected_intent": "order_status" },
+
+    { "text": "shiping cost for small orders", "expected_intent": "shipping" },
+    { "text": "how fast is express delivery", "expected_intent": "shipping" },
+    { "text": "is shipping free above 50 dollars", "expected_intent": "shipping" },
+    { "text": "when do orders dispatch", "expected_intent": "shipping" },
+
+    { "text": "retun policy for opened items", "expected_intent": "returns" },
+    { "text": "how can i send back a damaged item", "expected_intent": "returns" },
+    { "text": "is return shipping free", "expected_intent": "returns" },
+    { "text": "how long is the return window", "expected_intent": "returns" },
+
+    { "text": "refnd processing time", "expected_intent": "refunds" },
+    { "text": "how many business days for my refund", "expected_intent": "refunds" },
+    { "text": "will i get a refund on my card", "expected_intent": "refunds" },
+    { "text": "can i cancel order for full refund", "expected_intent": "refunds" },
+
+    { "text": "paymnt options you support", "expected_intent": "payment_methods" },
+    { "text": "can i use google pay or upi", "expected_intent": "payment_methods" },
+    { "text": "do you allow cash on delivery", "expected_intent": "payment_methods" },
+    { "text": "are emi installments available", "expected_intent": "payment_methods" },
+
+    { "text": "warrnty period on laptops", "expected_intent": "warranty" },
+    { "text": "does the warranty cover accidental drops", "expected_intent": "warranty" },
+    { "text": "how does care plus protection work", "expected_intent": "warranty" },
+    { "text": "how long is manufacturer warranty", "expected_intent": "warranty" },
+
+    { "text": "any discnt code for new users", "expected_intent": "discounts" },
+    { "text": "do students get a discount", "expected_intent": "discounts" },
+    { "text": "is there a promo coupon", "expected_intent": "discounts" },
+    { "text": "any bundle discount on laptops", "expected_intent": "discounts" },
+
+    { "text": "what time does support open", "expected_intent": "store_hours" },
+    { "text": "are agents working on sunday", "expected_intent": "store_hours" },
+    { "text": "your customer service hours", "expected_intent": "store_hours" },
+    { "text": "when is your online store open", "expected_intent": "store_hours" },
+
+    { "text": "whats your support email", "expected_intent": "contact" },
+    { "text": "what phone number can i call", "expected_intent": "contact" },
+    { "text": "where are your fulfillment offices", "expected_intent": "contact" },
+    { "text": "how to contact customer desk", "expected_intent": "contact" },
+
+    { "text": "let me speak to a real person", "expected_intent": "talk_to_human" },
+    { "text": "connect me with a human agent", "expected_intent": "talk_to_human" },
+    { "text": "i want to chat with a representative", "expected_intent": "talk_to_human" },
+    { "text": "please transfer me to support agent", "expected_intent": "talk_to_human" },
+
+    { "text": "what is the weather in tokyo today", "expected_intent": null },
+    { "text": "who won the football world cup", "expected_intent": null },
+    { "text": "write a python sorting function", "expected_intent": null },
+    { "text": "recipe for chocolate chip cookies", "expected_intent": null },
+    { "text": "book a flight to london tomorrow", "expected_intent": null },
+    { "text": "what is the capital city of france", "expected_intent": null },
+    { "text": "explain quantum entanglement simply", "expected_intent": null },
+    { "text": "tell me a joke about cats", "expected_intent": null },
+    { "text": "current stock price of tesla", "expected_intent": null },
+    { "text": "how to fix a flat bicycle tire", "expected_intent": null },
+    { "text": "best pizza restaurant near me", "expected_intent": null },
+    { "text": "translate hello world into spanish", "expected_intent": null },
+    { "text": "play some smooth jazz music", "expected_intent": null },
+    { "text": "calculate 254 multiplied by 19", "expected_intent": null },
+    { "text": "who is the ceo of netflix", "expected_intent": null }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "hey there",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hi there",
+        "hello technest",
+        "anyone there",
+        "start chat",
+        "greetings"
+      ],
+      "responses": [
+        "Hi! Welcome to TechNest. How can I help you today?",
+        "Hello! Thanks for visiting TechNest. Ask me about products, shipping, returns, or store policies."
+      ],
+      "quick_replies": ["Browse products", "Shipping info", "Discounts"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "see you later",
+        "talk to you later",
+        "that is all",
+        "nothing else",
+        "i am done",
+        "exit chat",
+        "close chat",
+        "have a nice day",
+        "catch you later"
+      ],
+      "responses": [
+        "Goodbye! Thanks for shopping with TechNest. Have a great day!",
+        "See you later! Reach out anytime if you need help with your TechNest gear."
+      ],
+      "quick_replies": ["Browse products", "Contact support"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks a lot",
+        "thank you so much",
+        "appreciate it",
+        "that helped",
+        "helpful",
+        "cheers",
+        "ty",
+        "much appreciated",
+        "great thanks",
+        "awesome thank you"
+      ],
+      "responses": [
+        "You're welcome! Let me know if there's anything else I can help with.",
+        "Glad I could help! Feel free to ask if you have any more questions."
+      ],
+      "quick_replies": ["Browse products", "Discounts", "Talk to human"]
+    },
+    {
+      "tag": "products",
+      "patterns": [
+        "what products do you sell",
+        "show me your catalog",
+        "what electronics do you have",
+        "do you sell laptops",
+        "do you have headphones",
+        "browse products",
+        "what items are available",
+        "tell me about your gadgets",
+        "do you sell keyboards or chargers",
+        "what does technest sell",
+        "list your products",
+        "smartwatches and earbuds",
+        "monitors and external ssds",
+        "carry laptops and headphones"
+      ],
+      "responses": [
+        "TechNest carries laptops, ANC headphones, smartwatches, mechanical keyboards, 65W GaN chargers, monitors, and portable SSDs. Popular picks include the TechNest AirBook 14, SoundPulse ANC Headphones, PulseWatch Series 3, and KeyCraft Pro Keyboard.",
+        "We specialize in consumer electronics and desk gear: laptops, wireless audio, wearables, mechanical keyboards, USB-C hubs/chargers, monitors, and SSDs. Ask about pricing or warranty anytime!"
+      ],
+      "quick_replies": ["Pricing", "Discounts", "Warranty"]
+    },
+    {
+      "tag": "pricing",
+      "patterns": [
+        "how much do your products cost",
+        "what are your prices",
+        "price list",
+        "how much is the airbook laptop",
+        "cost of headphones",
+        "price match policy",
+        "do you do price matching",
+        "are taxes included in price",
+        "what is the price of smartwatch",
+        "how expensive are your items",
+        "pricing details",
+        "check product price",
+        "pulsewatch price",
+        "keycraft keyboard price",
+        "voltcharge charger cost"
+      ],
+      "responses": [
+        "Key prices at TechNest (USD): TechNest AirBook 14 is $899, PulseWatch Series 3 is $229, SoundPulse ANC Headphones are $149, KeyCraft Pro Keyboard is $119, and VoltCharge 65W GaN Charger is $45. All prices are shown clearly on each product page before checkout.",
+        "Our flagship items range from $45 (VoltCharge 65W Charger) to $899 (AirBook 14), and we also offer a 7-day price-match guarantee against authorized retailers."
+      ],
+      "quick_replies": ["Discounts", "Payment methods", "Shipping info"]
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "where is my order",
+        "track my order",
+        "order status",
+        "check my shipment",
+        "tracking number",
+        "has my order shipped",
+        "when will my package arrive",
+        "i did not receive my tracking link",
+        "look up my order",
+        "my order is delayed",
+        "order tracking",
+        "status of my purchase"
+      ],
+      "responses": [
+        "You can track your package anytime using the tracking link in your order confirmation email. Because I don't have access to live order accounts, please email support@technest.example or select 'Talk to human' with your order ID (e.g., TN-10482) if you need a live lookup.",
+        "Orders placed before 2:00 PM Mon–Fri ship the same day, and your tracking link arrives by email once dispatched. If your package seems delayed, our human support team can check it for you using your order ID."
+      ],
+      "quick_replies": ["Shipping info", "Talk to human", "Contact support"]
+    },
+    {
+      "tag": "shipping",
+      "patterns": [
+        "shipping time",
+        "shipping times",
+        "how long does shipping take",
+        "delivery options",
+        "do you offer free shipping",
+        "shipping cost",
+        "express delivery",
+        "how much is delivery",
+        "when do you dispatch orders",
+        "do you ship internationally",
+        "standard shipping speed",
+        "shipping policy",
+        "delivery fee"
+      ],
+      "responses": [
+        "We offer free standard shipping (3–5 business days) on orders over $50, or $6.99 flat rate under $50. Express shipping (1–2 business days) is $14.99. Orders placed before 2:00 PM Mon–Fri dispatch the same day.",
+        "Standard delivery takes 3–5 business days (free above $50, otherwise $6.99), and express delivery takes 1–2 business days ($14.99)."
+      ],
+      "quick_replies": ["Order status", "Returns", "Store hours"]
+    },
+    {
+      "tag": "returns",
+      "patterns": [
+        "returns",
+        "how do i return my order",
+        "return policy",
+        "can i return a product",
+        "how many days to return",
+        "want to send item back",
+        "exchange or return item",
+        "received damaged product return",
+        "return shipping cost",
+        "start a return",
+        "return an unopened laptop",
+        "defective item return",
+        "what are the return rules"
+      ],
+      "responses": [
+        "TechNest offers a 30-day return window from the delivery date for unused items in original packaging with all accessories. Defective or wrong items get a free pre-paid return label; change-of-mind returns have a $7.99 label fee deducted.",
+        "You can return eligible items within 30 days of delivery as long as they are unused and in original packaging. Reach out to support@technest.example with your order ID to generate a return label."
+      ],
+      "quick_replies": ["Refund time", "Warranty", "Talk to human"]
+    },
+    {
+      "tag": "refunds",
+      "patterns": [
+        "when will i get my refund",
+        "refund policy",
+        "refund time",
+        "how long do refunds take",
+        "haven't received my refund yet",
+        "where is my money back",
+        "refund to original card",
+        "how are refunds processed",
+        "status of my refund",
+        "full refund rules",
+        "how many days for refund",
+        "cancel order refund"
+      ],
+      "responses": [
+        "Refunds are processed within 3–5 business days after your returned item passes warehouse inspection. Funds go back to your original payment method, and your bank may take an extra 2–3 business days to post it.",
+        "Once we inspect your return, we issue a refund to your original payment method within 3–5 business days (plus 2–3 business days for bank processing)."
+      ],
+      "quick_replies": ["Returns", "Payment methods", "Talk to human"]
+    },
+    {
+      "tag": "payment_methods",
+      "patterns": [
+        "what payment methods do you accept",
+        "can i pay with paypal",
+        "do you accept credit cards",
+        "do you accept upi",
+        "is cash on delivery available",
+        "cod option",
+        "apple pay or google pay",
+        "do you offer emi or installments",
+        "how can i pay",
+        "accepted cards",
+        "payment options at checkout",
+        "debit card payment"
+      ],
+      "responses": [
+        "We accept Visa, Mastercard, American Express, UPI, PayPal, Apple Pay, and Google Pay. Orders over $300 also qualify for 0% APR 3–6 month EMI. Cash on Delivery (COD) is not supported.",
+        "You can pay using major credit/debit cards, UPI, PayPal, Apple Pay, Google Pay, or 0% APR EMI on purchases above $300. COD is currently unavailable."
+      ],
+      "quick_replies": ["Pricing", "Discounts", "Shipping info"]
+    },
+    {
+      "tag": "warranty",
+      "patterns": [
+        "what is the warranty",
+        "do products have warranty",
+        "how long is the warranty",
+        "warranty coverage",
+        "does warranty cover water damage",
+        "extended warranty plan",
+        "claim warranty repair",
+        "manufacturer warranty",
+        "broken device warranty",
+        "is accidental damage covered",
+        "technest care plus",
+        "warranty period"
+      ],
+      "responses": [
+        "Every TechNest-branded product includes a 1-year limited manufacturer warranty covering hardware defects (physical and liquid damage are excluded). You can also add a 2-year TechNest Care+ protection plan at checkout.",
+        "All TechNest electronics come with a standard 1-year hardware warranty, with an optional 2-year Care+ plan available during checkout."
+      ],
+      "quick_replies": ["Returns", "Contact support", "Talk to human"]
+    },
+    {
+      "tag": "discounts",
+      "patterns": [
+        "do you have any discounts",
+        "promo code",
+        "coupon code",
+        "student discount",
+        "first order discount",
+        "any ongoing sales",
+        "bundle deals",
+        "how can i get a discount",
+        "voucher code",
+        "welcome offer",
+        "special offers",
+        "save money on laptop"
+      ],
+      "responses": [
+        "Yes! Use code WELCOME10 for 10% off your first order, get 12% off with a verified student ID, or save up to 15% with laptop + accessory bundle deals.",
+        "New customers save 10% with WELCOME10, verified students receive 12% off, and bundles offer up to 15% off when pairing laptops with accessories."
+      ],
+      "quick_replies": ["Browse products", "Pricing", "Shipping info"]
+    },
+    {
+      "tag": "store_hours",
+      "patterns": [
+        "what are your hours",
+        "when are you open",
+        "store hours",
+        "support hours",
+        "are you open on sunday",
+        "opening and closing time",
+        "when is customer service available",
+        "business hours",
+        "holiday hours",
+        "what time do you close",
+        "weekend support hours",
+        "working hours"
+      ],
+      "responses": [
+        "The TechNest online store is open 24/7! Live customer support is available Monday–Saturday from 9:00 AM to 8:00 PM IST (closed Sundays and public holidays).",
+        "You can shop online 24/7. Our human support agents are online Monday through Saturday, 9:00 AM to 8:00 PM IST."
+      ],
+      "quick_replies": ["Contact support", "Talk to human", "Shipping info"]
+    },
+    {
+      "tag": "contact",
+      "patterns": [
+        "how can i contact you",
+        "contact details",
+        "customer service email",
+        "phone number",
+        "support email address",
+        "where is your office",
+        "how to reach support",
+        "contact information",
+        "call customer support",
+        "email support",
+        "help desk contact",
+        "company address",
+        "fulfillment hub location",
+        "customer desk"
+      ],
+      "responses": [
+        "You can reach TechNest support at support@technest.example or call +1-800-555-0199 (Mon–Sat, 9:00 AM–8:00 PM IST). Our fulfillment hubs are in Bengaluru and Mumbai.",
+        "Contact us anytime at support@technest.example or by phone at +1-800-555-0199 during support hours (Mon–Sat, 9 AM–8 PM IST)."
+      ],
+      "quick_replies": ["Store hours", "Talk to human"]
+    },
+    {
+      "tag": "talk_to_human",
+      "patterns": [
+        "talk to human",
+        "speak to a person",
+        "connect me to an agent",
+        "real human support",
+        "live agent please",
+        "i need a human",
+        "transfer to customer service",
+        "chat with representative",
+        "speak to manager",
+        "bot cannot help me",
+        "escalate to human",
+        "human agent",
+        "transfer to human agent"
+      ],
+      "responses": [
+        "I'd be happy to connect you with a human agent! Live support is available Mon–Sat, 9:00 AM–8:00 PM IST at +1-800-555-0199, or email support@technest.example with your question and order ID for a response within 1 business day.",
+        "Connecting you to our team: during support hours (Mon–Sat, 9 AM–8 PM IST), call +1-800-555-0199, or send your details to support@technest.example and a specialist will reply within 1 business day."
+      ],
+      "quick_replies": ["Contact support", "Store hours", "Order status"]
+    }
+  ]
+}

@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNest — Electronics Store</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%2314181F'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #14181f;
+      --muted: #5b6270;
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --border: #e2e0d8;
+      --accent: #2342d6;
+      --hero-tile: #dce3f5;
+      --product-tile: #efede6;
+      --error: #b91c1c;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg);
+      border-color: var(--border);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--surface);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-badge.empty {
+      display: none;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+
+    .search-bar.open {
+      display: block;
+    }
+
+    .search-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* Mobile category strip */
+    .mobile-nav {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .mobile-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .mobile-nav a.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .hero-visual {
+      background: var(--hero-tile);
+      border-radius: 24px;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    .catalog-meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .product-open-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .product-tile {
+      background: var(--product-tile);
+      border-radius: 12px;
+      height: 170px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .product-card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .product-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add-cart {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 32px 24px 96px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-link {
+      background: transparent;
+      border: none;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 6px 2px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    /* Backdrop, Modals, and Cart Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 31, 0.45);
+      z-index: 100;
+      display: none;
+    }
+
+    .backdrop.open {
+      display: block;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(520px, calc(100vw - 32px));
+      max-height: calc(100dvh - 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 24px 56px rgba(20, 24, 31, 0.22);
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100vw);
+      height: 100dvh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: -16px 0 40px rgba(20, 24, 31, 0.16);
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      display: flex;
+    }
+
+    .panel-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .panel-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .specs-list {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .cart-item-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 6px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--error);
+      min-height: 16px;
+    }
+
+    .demo-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--hero-tile);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .policy-text {
+      font-size: 14px;
+      color: var(--ink);
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-nav {
+        display: flex;
+      }
+
+      .header-inner {
+        padding: 0 16px;
+      }
+
+      .search-inner {
+        padding: 10px 16px;
+      }
+
+      .container {
+        padding: 28px 16px 48px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero-visual {
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" id="brand-logo" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="5" width="16" height="12" rx="2" />
+            <path d="M8 21h8" />
+            <path d="M12 17v4" />
+          </svg>
+        </span>
+        <span class="brand-name">TechNest</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#laptops" data-category="laptops">Laptops</a>
+        <a href="#audio" data-category="audio">Audio</a>
+        <a href="#wearables" data-category="wearables">Wearables</a>
+        <a href="#deals" data-category="deals">Deals</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-search" type="button" aria-label="Search products" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-cart" type="button" aria-label="Open cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="17" cy="20" r="1.5" />
+            <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 7H6" />
+          </svg>
+          <span class="cart-badge empty" id="cart-badge" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="Mobile categories">
+    <a href="#laptops" data-category="laptops">Laptops</a>
+    <a href="#audio" data-category="audio">Audio</a>
+    <a href="#wearables" data-category="wearables">Wearables</a>
+    <a href="#deals" data-category="deals">Deals</a>
+  </nav>
+
+  <div class="search-bar" id="search-bar">
+    <div class="search-inner">
+      <label class="sr-only" for="search-input">Search products by name or category</label>
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Search laptops, audio, wearables…"
+      />
+      <button class="icon-btn" id="btn-search-close" type="button" aria-label="Close search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-label">New this season</span>
+        <h1>Electronics that earn their place on your desk.</h1>
+        <p>
+          Thoughtfully engineered laptops, audio gear, and wearables built for focused
+          daily work. Browse the catalog or ask our assistant in the corner.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="btn-shop-new" type="button">Shop new arrivals</button>
+          <button class="btn btn-outline" id="btn-see-deals" type="button">See deals</button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 13a8 8 0 0 1 16 0" />
+          <rect x="3" y="13" width="4" height="7" rx="2" />
+          <rect x="17" y="13" width="4" height="7" rx="2" />
+        </svg>
+      </div>
+    </section>
+
+    <section id="products-section" aria-label="Catalog">
+      <div class="catalog-header">
+        <h2 class="catalog-title" id="catalog-title">All Products</h2>
+        <span class="catalog-meta" id="catalog-count"></span>
+      </div>
+      <div id="products" class="products-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">TechNest Demo Electronics Store</div>
+      <div class="footer-links">
+        <button type="button" class="footer-link" id="link-track-order">Track order</button>
+        <button type="button" class="footer-link" data-policy="shipping">Shipping</button>
+        <button type="button" class="footer-link" data-policy="returns">Returns and refunds</button>
+        <button type="button" class="footer-link" data-policy="warranty">Warranty</button>
+        <button type="button" class="footer-link" data-policy="contact">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Product Detail Modal -->
+  <section class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <header class="panel-header">
+      <h2 class="panel-title" id="detail-title">Product Details</h2>
+      <button class="icon-btn" id="detail-close" type="button" aria-label="Close product details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </header>
+    <div class="panel-body">
+      <p id="detail-desc"></p>
+      <p class="product-price" id="detail-price"></p>
+      <ul class="specs-list" id="detail-specs"></ul>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+        <button type="button" class="btn btn-primary" id="detail-add-cart">Add to cart</button>
+        <button type="button" class="btn btn-outline" id="detail-ask-ai">Ask the assistant about this</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header class="panel-header">
+      <h2 class="panel-title" id="cart-title">Your Cart</h2>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </header>
+    <div class="panel-body" id="cart-body"></div>
+    <div class="panel-footer" id="cart-footer"></div>
+  </aside>
+
+  <!-- Track Order Modal -->
+  <section class="modal" id="track-modal" role="dialog" aria-modal="true" aria-labelledby="track-title">
+    <header class="panel-header">
+      <h2 class="panel-title" id="track-title">Track Order</h2>
+      <button class="icon-btn" id="track-close" type="button" aria-label="Close order tracking">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </header>
+    <div class="panel-body">
+      <form id="track-form" novalidate style="display:flex; flex-direction:column; gap:12px;">
+        <div class="form-field">
+          <label for="track-order-id">Demo order number</label>
+          <input id="track-order-id" type="text" placeholder="e.g. TN-123456" required />
+          <span class="field-error" id="track-error"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Check status</button>
+      </form>
+      <div id="track-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Policy Modal -->
+  <section class="modal" id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-title">
+    <header class="panel-header">
+      <h2 class="panel-title" id="policy-title">Store Policy</h2>
+      <button class="icon-btn" id="policy-close" type="button" aria-label="Close policy">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </header>
+    <div class="panel-body">
+      <p class="policy-text" id="policy-body"></p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var CART_KEY = "technest_cart";
+      var ORDERS_KEY = "technest_orders";
+      var SVG_NS = "http://www.w3.org/2000/svg";
+
+      var FALLBACK_PRODUCTS = [
+        {
+          id: "ultrabook-14",
+          name: "Ultrabook 14",
+          category: "laptops",
+          icon: "laptop",
+          deal: true,
+          priceLabel: "From ₹[PRICE]",
+          demoPrice: 74999,
+          shortDescription: "14-inch aluminum laptop built for quiet all-day productivity.",
+          specs: ["14-inch anti-glare IPS display", "16 GB unified memory, 512 GB NVMe SSD", "Up to 12 hours battery, USB-C fast charge"]
+        },
+        {
+          id: "wireless-headphones",
+          name: "Wireless Headphones",
+          category: "audio",
+          icon: "headphones",
+          deal: true,
+          priceLabel: "From ₹[PRICE]",
+          demoPrice: 12499,
+          shortDescription: "Over-ear hybrid active noise-canceling headphones with crisp detail.",
+          specs: ["Hybrid ANC with transparency mode", "40-hour wireless battery life", "Multipoint Bluetooth 5.3 + USB-C audio"]
+        },
+        {
+          id: "fitness-watch",
+          name: "Fitness Watch",
+          category: "wearables",
+          icon: "watch",
+          deal: true,
+          priceLabel: "From ₹[PRICE]",
+          demoPrice: 18999,
+          shortDescription: "AMOLED health and workout smartwatch with week-long battery life.",
+          specs: ["1.43-inch always-on AMOLED display", "Heart-rate, SpO2, and sleep tracking", "5ATM water resistance, 7-day battery"]
+        }
+      ];
+
+      var POLICIES = {
+        shipping: {
+          title: "Shipping & Dispatch",
+          body:
+            "Free Standard Shipping: Orders over $50 (3–5 business days).\n" +
+            "Standard Shipping (under $50): $6.99 flat rate (3–5 business days).\n" +
+            "Express Shipping: $14.99 (1–2 business days).\n" +
+            "Same-Day Dispatch: Orders placed before 2:00 PM IST Monday–Friday ship the same business day.\n" +
+            "International Shipping: Currently ships within India and the United States only."
+        },
+        returns: {
+          title: "Returns & Refunds",
+          body:
+            "Return Window: 30 days from delivery for unused items in original packaging with all accessories and manuals.\n" +
+            "Return Shipping: Free pre-paid label for defective, damaged, or incorrect items. $7.99 label fee deducted for change-of-mind returns.\n" +
+            "Refund Timeline: Processed within 3–5 business days after warehouse inspection, returned to the original payment method (banks may take 2–3 additional business days).\n" +
+            "Order Cancellation: Orders can be canceled for a full refund before dispatch by contacting [SUPPORT EMAIL] with the order ID."
+        },
+        warranty: {
+          title: "Warranty & Protection",
+          body:
+            "Standard Warranty: 1-year limited manufacturer warranty on all TechNest-branded electronics covering hardware and battery defects.\n" +
+            "Exclusions: Accidental drops, cracked screens, and liquid/water damage are not covered under the standard warranty.\n" +
+            "TechNest Care+: Optional 2-year extended protection plan available at checkout (covers accidental hardware damage with a $29 service fee)."
+        },
+        contact: {
+          title: "Contact & Support Hours",
+          body:
+            "Online Store: Open 24/7.\n" +
+            "Live Support Hours: [HOURS].\n" +
+            "Email: [SUPPORT EMAIL]\n" +
+            "Phone: [PHONE]\n" +
+            "Fulfillment Hubs: Bengaluru and Mumbai."
+        }
+      };
+
+      function safeGet(key, fallbackVal) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallbackVal;
+        } catch (_) {
+          return fallbackVal;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function makeProductSvg(iconType) {
+        var svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("width", "48");
+        svg.setAttribute("height", "48");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.8");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+
+        var shapes = [];
+        if (iconType === "laptop") {
+          shapes = [
+            { tag: "rect", attrs: { x: "3", y: "5", width: "18", height: "12", rx: "2" } },
+            { tag: "path", attrs: { d: "M2 19h20" } }
+          ];
+        } else if (iconType === "watch") {
+          shapes = [
+            { tag: "rect", attrs: { x: "7", y: "6", width: "10", height: "12", rx: "3" } },
+            { tag: "path", attrs: { d: "M9 6V3h6v3" } },
+            { tag: "path", attrs: { d: "M9 18v3h6v-3" } }
+          ];
+        } else {
+          shapes = [
+            { tag: "path", attrs: { d: "M4 13a8 8 0 0 1 16 0" } },
+            { tag: "rect", attrs: { x: "3", y: "13", width: "4", height: "7", rx: "2" } },
+            { tag: "rect", attrs: { x: "17", y: "13", width: "4", height: "7", rx: "2" } }
+          ];
+        }
+        shapes.forEach(function (s) {
+          var el = document.createElementNS(SVG_NS, s.tag);
+          Object.keys(s.attrs).forEach(function (k) {
+            el.setAttribute(k, s.attrs[k]);
+          });
+          svg.appendChild(el);
+        });
+        return svg;
+      }
+
+      var products = [];
+      var activeCategory = "all";
+      var searchQuery = "";
+      var cart = safeGet(CART_KEY, []);
+      if (!Array.isArray(cart)) cart = [];
+      var cartView = "items"; // "items" | "checkout" | "confirmed"
+      var lastConfirmedOrder = null;
+
+      var productsGrid = document.getElementById("products");
+      var catalogTitle = document.getElementById("catalog-title");
+      var catalogCount = document.getElementById("catalog-count");
+      var cartBadge = document.getElementById("cart-badge");
+      var searchBar = document.getElementById("search-bar");
+      var searchInput = document.getElementById("search-input");
+      var searchBtn = document.getElementById("btn-search");
+      var backdrop = document.getElementById("backdrop");
+
+      var activeOverlay = null;
+      var lastTriggerEl = null;
+      var currentDetailProduct = null;
+
+      function getFocusable(container) {
+        return Array.prototype.slice.call(
+          container.querySelectorAll(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+      }
+
+      function openOverlay(el, triggerEl) {
+        closeActiveOverlay(true);
+        lastTriggerEl = triggerEl || document.activeElement;
+        activeOverlay = el;
+        backdrop.classList.add("open");
+        el.classList.add("open");
+        var focusables = getFocusable(el);
+        if (focusables.length) {
+          focusables[0].focus();
+        }
+      }
+
+      function closeActiveOverlay(skipRestore) {
+        if (!activeOverlay) return;
+        activeOverlay.classList.remove("open");
+        backdrop.classList.remove("open");
+        activeOverlay = null;
+        if (!skipRestore && lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus();
+        }
+        lastTriggerEl = null;
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          if (activeOverlay) {
+            closeActiveOverlay(false);
+            return;
+          }
+          if (searchBar.classList.contains("open")) {
+            closeSearch(true);
+          }
+        } else if (event.key === "Tab" && activeOverlay) {
+          var focusables = getFocusable(activeOverlay);
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      backdrop.addEventListener("click", function () {
+        closeActiveOverlay(false);
+      });
+
+      function updateNavHighlight() {
+        document.querySelectorAll("[data-category]").forEach(function (link) {
+          if (link.getAttribute("data-category") === activeCategory) {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        });
+      }
+
+      function getFilteredProducts() {
+        var q = searchQuery.trim().toLowerCase();
+        return products.filter(function (p) {
+          var catOk =
+            activeCategory === "all" ||
+            (activeCategory === "deals" ? !!p.deal : p.category === activeCategory);
+          var searchOk =
+            !q ||
+            p.name.toLowerCase().indexOf(q) !== -1 ||
+            p.category.toLowerCase().indexOf(q) !== -1;
+          return catOk && searchOk;
+        });
+      }
+
+      function renderProducts() {
+        var list = getFilteredProducts();
+        var titles = {
+          all: "All Products",
+          laptops: "Laptops",
+          audio: "Audio",
+          wearables: "Wearables",
+          deals: "Deals"
+        };
+        catalogTitle.textContent = titles[activeCategory] || "All Products";
+        catalogCount.textContent = list.length + (list.length === 1 ? " product" : " products");
+        productsGrid.textContent = "";
+
+        if (!list.length) {
+          var empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No products found";
+          productsGrid.appendChild(empty);
+          return;
+        }
+
+        list.forEach(function (p) {
+          var card = document.createElement("article");
+          card.className = "product-card";
+
+          var openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "product-open-btn";
+          openBtn.setAttribute("aria-label", "View details for " + p.name);
+
+          var tile = document.createElement("div");
+          tile.className = "product-tile";
+          tile.appendChild(makeProductSvg(p.icon));
+
+          var nameEl = document.createElement("h3");
+          nameEl.textContent = p.name;
+
+          var priceEl = document.createElement("p");
+          priceEl.className = "product-price";
+          priceEl.textContent = p.priceLabel;
+
+          openBtn.appendChild(tile);
+          openBtn.appendChild(nameEl);
+          openBtn.appendChild(priceEl);
+          openBtn.addEventListener("click", function () {
+            openProductDetail(p, openBtn);
+          });
+
+          var actions = document.createElement("div");
+          actions.className = "product-actions";
+          var addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "btn-add-cart";
+          addBtn.textContent = "Add to cart";
+          addBtn.addEventListener("click", function () {
+            addToCart(p.id);
+            addBtn.textContent = "Added to cart";
+            setTimeout(function () {
+              addBtn.textContent = "Add to cart";
+            }, 900);
+          });
+          actions.appendChild(addBtn);
+
+          card.appendChild(openBtn);
+          card.appendChild(actions);
+          productsGrid.appendChild(card);
+        });
+      }
+
+      function updateCartBadge() {
+        var totalQty = cart.reduce(function (sum, item) {
+          return sum + item.qty;
+        }, 0);
+        cartBadge.textContent = String(totalQty);
+        if (totalQty > 0) {
+          cartBadge.classList.remove("empty");
+        } else {
+          cartBadge.classList.add("empty");
+        }
+      }
+
+      function addToCart(productId) {
+        var prod = products.find(function (p) {
+          return p.id === productId;
+        });
+        if (!prod) return;
+        var existing = cart.find(function (item) {
+          return item.id === productId;
+        });
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            id: prod.id,
+            name: prod.name,
+            demoPrice: prod.demoPrice,
+            qty: 1
+          });
+        }
+        safeSet(CART_KEY, cart);
+        updateCartBadge();
+        if (activeOverlay === document.getElementById("cart-drawer")) {
+          renderCartDrawer();
+        }
+      }
+
+      function openProductDetail(prod, triggerEl) {
+        currentDetailProduct = prod;
+        document.getElementById("detail-title").textContent = prod.name;
+        document.getElementById("detail-desc").textContent = prod.shortDescription;
+        document.getElementById("detail-price").textContent = prod.priceLabel;
+        var specsEl = document.getElementById("detail-specs");
+        specsEl.textContent = "";
+        (prod.specs || []).forEach(function (spec) {
+          var li = document.createElement("li");
+          li.textContent = spec;
+          specsEl.appendChild(li);
+        });
+        openOverlay(document.getElementById("detail-modal"), triggerEl);
+      }
+
+      document.getElementById("detail-close").addEventListener("click", function () {
+        closeActiveOverlay(false);
+      });
+
+      document.getElementById("detail-add-cart").addEventListener("click", function () {
+        if (!currentDetailProduct) return;
+        addToCart(currentDetailProduct.id);
+        closeActiveOverlay(true);
+        cartView = "items";
+        renderCartDrawer();
+        openOverlay(document.getElementById("cart-drawer"), document.getElementById("btn-cart"));
+      });
+
+      document.getElementById("detail-ask-ai").addEventListener("click", function () {
+        if (!currentDetailProduct) return;
+        var name = currentDetailProduct.name;
+        closeActiveOverlay(true);
+        if (window.TechNestChat && typeof window.TechNestChat.open === "function") {
+          window.TechNestChat.open("Tell me about " + name);
+        }
+      });
+
+      function renderCartDrawer() {
+        var body = document.getElementById("cart-body");
+        var footer = document.getElementById("cart-footer");
+        body.textContent = "";
+        footer.textContent = "";
+
+        if (cartView === "confirmed" && lastConfirmedOrder) {
+          var banner = document.createElement("div");
+          banner.className = "demo-banner";
+          banner.textContent = "Demo store, no real payment";
+          body.appendChild(banner);
+
+          var confTitle = document.createElement("h3");
+          confTitle.className = "panel-title";
+          confTitle.textContent = "Order Confirmed";
+          body.appendChild(confTitle);
+
+          var confInfo = document.createElement("p");
+          confInfo.textContent =
+            "Order number: " +
+            lastConfirmedOrder.orderId +
+            " — Status: " +
+            lastConfirmedOrder.status +
+            ". You can track it anytime using Track order in the footer or in chat.";
+          body.appendChild(confInfo);
+
+          var doneBtn = document.createElement("button");
+          doneBtn.type = "button";
+          doneBtn.className = "btn btn-primary";
+          doneBtn.textContent = "Continue shopping";
+          doneBtn.addEventListener("click", function () {
+            cartView = "items";
+            closeActiveOverlay(false);
+          });
+          footer.appendChild(doneBtn);
+          return;
+        }
+
+        if (!cart.length) {
+          var emptyMsg = document.createElement("p");
+          emptyMsg.textContent = "Your cart is empty";
+          body.appendChild(emptyMsg);
+
+          var contBtn = document.createElement("button");
+          contBtn.type = "button";
+          contBtn.className = "btn btn-primary";
+          contBtn.textContent = "Continue shopping";
+          contBtn.addEventListener("click", function () {
+            closeActiveOverlay(false);
+            document.getElementById("products-section").scrollIntoView({ behavior: "smooth" });
+          });
+          footer.appendChild(contBtn);
+          return;
+        }
+
+        if (cartView === "checkout") {
+          var note = document.createElement("div");
+          note.className = "demo-banner";
+          note.textContent = "Demo store, no real payment";
+          body.appendChild(note);
+
+          var form = document.createElement("form");
+          form.id = "checkout-form";
+          form.noValidate = true;
+          form.style.display = "flex";
+          form.style.flexDirection = "column";
+          form.style.gap = "12px";
+
+          function addField(id, labelText, type, placeholder) {
+            var wrap = document.createElement("div");
+            wrap.className = "form-field";
+            var lbl = document.createElement("label");
+            lbl.setAttribute("for", id);
+            lbl.textContent = labelText;
+            var inp = document.createElement("input");
+            inp.id = id;
+            inp.type = type;
+            inp.placeholder = placeholder;
+            inp.required = true;
+            var err = document.createElement("span");
+            err.className = "field-error";
+            err.id = id + "-err";
+            wrap.appendChild(lbl);
+            wrap.appendChild(inp);
+            wrap.appendChild(err);
+            form.appendChild(wrap);
+            return { input: inp, error: err };
+          }
+
+          var nameF = addField("co-name", "Full name", "text", "Alex Sharma");
+          var emailF = addField("co-email", "Email address", "email", "alex@example.com");
+          var addrF = addField("co-address", "Delivery address", "text", "12 MG Road, Bengaluru");
+
+          var submitBtn = document.createElement("button");
+          submitBtn.type = "submit";
+          submitBtn.className = "btn btn-accent";
+          submitBtn.textContent = "Place demo order";
+          form.appendChild(submitBtn);
+
+          var backBtn = document.createElement("button");
+          backBtn.type = "button";
+          backBtn.className = "btn btn-outline";
+          backBtn.textContent = "Back to cart";
+          backBtn.addEventListener("click", function () {
+            cartView = "items";
+            renderCartDrawer();
+          });
+          form.appendChild(backBtn);
+
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var ok = true;
+            nameF.error.textContent = "";
+            emailF.error.textContent = "";
+            addrF.error.textContent = "";
+
+            if (!nameF.input.value.trim()) {
+              nameF.error.textContent = "Please enter your name.";
+              ok = false;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailF.input.value.trim())) {
+              emailF.error.textContent = "Please enter a valid email address.";
+              ok = false;
+            }
+            if (addrF.input.value.trim().length < 5) {
+              addrF.error.textContent = "Please enter your delivery address.";
+              ok = false;
+            }
+            if (!ok) return;
+
+            var orderNum = "TN-" + Math.floor(100000 + Math.random() * 900000);
+            var totalQty = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+            var totalAmt = cart.reduce(function (s, i) { return s + i.demoPrice * i.qty; }, 0);
+            var orderObj = {
+              orderId: orderNum,
+              customerName: nameF.input.value.trim(),
+              itemCount: totalQty,
+              demoTotal: totalAmt,
+              status: "Order confirmed — preparing for dispatch",
+              createdAt: new Date().toISOString()
+            };
+            var savedOrders = safeGet(ORDERS_KEY, []);
+            if (!Array.isArray(savedOrders)) savedOrders = [];
+            savedOrders.unshift(orderObj);
+            safeSet(ORDERS_KEY, savedOrders);
+
+            cart = [];
+            safeSet(CART_KEY, cart);
+            updateCartBadge();
+            lastConfirmedOrder = orderObj;
+            cartView = "confirmed";
+            renderCartDrawer();
+          });
+
+          body.appendChild(form);
+          return;
+        }
+
+        var grandTotal = 0;
+        cart.forEach(function (item) {
+          var lineTotal = item.demoPrice * item.qty;
+          grandTotal += lineTotal;
+
+          var row = document.createElement("div");
+          row.className = "cart-item";
+
+          var top = document.createElement("div");
+          top.className = "cart-item-top";
+
+          var left = document.createElement("div");
+          var title = document.createElement("div");
+          title.className = "cart-item-name";
+          title.textContent = item.name;
+          var unit = document.createElement("div");
+          unit.className = "cart-item-price";
+          unit.textContent = "Demo price: ₹" + item.demoPrice.toLocaleString("en-IN");
+          left.appendChild(title);
+          left.appendChild(unit);
+
+          var lineEl = document.createElement("div");
+          lineEl.className = "cart-item-name";
+          lineEl.textContent = "₹" + lineTotal.toLocaleString("en-IN");
+
+          top.appendChild(left);
+          top.appendChild(lineEl);
+
+          var controls = document.createElement("div");
+          controls.className = "cart-item-controls";
+
+          var qtyGroup = document.createElement("div");
+          qtyGroup.className = "qty-group";
+
+          var minusBtn = document.createElement("button");
+          minusBtn.type = "button";
+          minusBtn.className = "qty-btn";
+          minusBtn.textContent = "−";
+          minusBtn.setAttribute("aria-label", "Decrease quantity of " + item.name);
+          minusBtn.disabled = item.qty <= 1;
+          minusBtn.addEventListener("click", function () {
+            if (item.qty > 1) {
+              item.qty -= 1;
+              safeSet(CART_KEY, cart);
+              updateCartBadge();
+              renderCartDrawer();
+            }
+          });
+
+          var qtyVal = document.createElement("span");
+          qtyVal.textContent = String(item.qty);
+
+          var plusBtn = document.createElement("button");
+          plusBtn.type = "button";
+          plusBtn.className = "qty-btn";
+          plusBtn.textContent = "+";
+          plusBtn.setAttribute("aria-label", "Increase quantity of " + item.name);
+          plusBtn.addEventListener("click", function () {
+            item.qty += 1;
+            safeSet(CART_KEY, cart);
+            updateCartBadge();
+            renderCartDrawer();
+          });
+
+          qtyGroup.appendChild(minusBtn);
+          qtyGroup.appendChild(qtyVal);
+          qtyGroup.appendChild(plusBtn);
+
+          var removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "remove-btn";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener("click", function () {
+            cart = cart.filter(function (c) { return c.id !== item.id; });
+            safeSet(CART_KEY, cart);
+            updateCartBadge();
+            renderCartDrawer();
+          });
+
+          controls.appendChild(qtyGroup);
+          controls.appendChild(removeBtn);
+
+          row.appendChild(top);
+          row.appendChild(controls);
+          body.appendChild(row);
+        });
+
+        var totalRow = document.createElement("div");
+        totalRow.style.display = "flex";
+        totalRow.style.justifyContent = "space-between";
+        totalRow.style.fontWeight = "700";
+        var totalLbl = document.createElement("span");
+        totalLbl.textContent = "Demo Order Total";
+        var totalNum = document.createElement("span");
+        totalNum.textContent = "₹" + grandTotal.toLocaleString("en-IN");
+        totalRow.appendChild(totalLbl);
+        totalRow.appendChild(totalNum);
+
+        var checkoutBtn = document.createElement("button");
+        checkoutBtn.type = "button";
+        checkoutBtn.className = "btn btn-accent";
+        checkoutBtn.textContent = "Checkout";
+        checkoutBtn.addEventListener("click", function () {
+          cartView = "checkout";
+          renderCartDrawer();
+        });
+
+        footer.appendChild(totalRow);
+        footer.appendChild(checkoutBtn);
+      }
+
+      document.getElementById("btn-cart").addEventListener("click", function () {
+        cartView = "items";
+        renderCartDrawer();
+        openOverlay(document.getElementById("cart-drawer"), this);
+      });
+
+      document.getElementById("cart-close").addEventListener("click", function () {
+        closeActiveOverlay(false);
+      });
+
+      // Search with 200ms debounce
+      var searchTimer = null;
+      function openSearch() {
+        searchBar.classList.add("open");
+        searchBtn.setAttribute("aria-expanded", "true");
+        searchInput.focus();
+      }
+      function closeSearch(restoreFocus) {
+        searchBar.classList.remove("open");
+        searchBtn.setAttribute("aria-expanded", "false");
+        if (searchQuery) {
+          searchQuery = "";
+          searchInput.value = "";
+          renderProducts();
+        }
+        if (restoreFocus) searchBtn.focus();
+      }
+
+      searchBtn.addEventListener("click", function () {
+        if (searchBar.classList.contains("open")) {
+          closeSearch(false);
+        } else {
+          openSearch();
+        }
+      });
+
+      document.getElementById("btn-search-close").addEventListener("click", function () {
+        closeSearch(true);
+      });
+
+      searchInput.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          searchQuery = searchInput.value;
+          renderProducts();
+        }, 200);
+      });
+
+      // Category & hash routing
+      function applyCategoryFromHash() {
+        var hash = window.location.hash.replace("#", "").toLowerCase();
+        var valid = ["laptops", "audio", "wearables", "deals"];
+        activeCategory = valid.indexOf(hash) !== -1 ? hash : "all";
+        updateNavHighlight();
+        renderProducts();
+      }
+
+      window.addEventListener("hashchange", applyCategoryFromHash);
+
+      document.getElementById("brand-logo").addEventListener("click", function (event) {
+        event.preventDefault();
+        activeCategory = "all";
+        searchQuery = "";
+        searchInput.value = "";
+        searchBar.classList.remove("open");
+        if (window.location.hash) {
+          history.pushState(null, "", window.location.pathname + window.location.search);
+        }
+        updateNavHighlight();
+        renderProducts();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.querySelectorAll("[data-category]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var cat = link.getAttribute("data-category");
+          activeCategory = cat;
+          updateNavHighlight();
+          renderProducts();
+        });
+      });
+
+      document.getElementById("btn-shop-new").addEventListener("click", function () {
+        activeCategory = "all";
+        if (window.location.hash) {
+          history.pushState(null, "", window.location.pathname + window.location.search);
+        }
+        updateNavHighlight();
+        renderProducts();
+        document.getElementById("products-section").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("btn-see-deals").addEventListener("click", function () {
+        window.location.hash = "deals";
+        document.getElementById("products-section").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Track Order Modal
+      document.getElementById("link-track-order").addEventListener("click", function () {
+        document.getElementById("track-error").textContent = "";
+        document.getElementById("track-result").textContent = "";
+        document.getElementById("track-order-id").value = "";
+        openOverlay(document.getElementById("track-modal"), this);
+      });
+
+      document.getElementById("track-close").addEventListener("click", function () {
+        closeActiveOverlay(false);
+      });
+
+      document.getElementById("track-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var inp = document.getElementById("track-order-id");
+        var err = document.getElementById("track-error");
+        var out = document.getElementById("track-result");
+        err.textContent = "";
+        out.textContent = "";
+
+        var code = inp.value.trim().toUpperCase();
+        if (!code) {
+          err.textContent = "Please enter your demo order number.";
+          return;
+        }
+        var orders = safeGet(ORDERS_KEY, []);
+        var found = Array.isArray(orders)
+          ? orders.find(function (o) {
+              return String(o.orderId || "").toUpperCase() === code;
+            })
+          : null;
+
+        if (found) {
+          var box = document.createElement("div");
+          box.className = "demo-banner";
+          box.textContent =
+            found.orderId + " — " + found.status + " (" + found.itemCount + " item(s))";
+          out.appendChild(box);
+        } else {
+          var miss = document.createElement("p");
+          miss.textContent = "Order not found";
+          out.appendChild(miss);
+        }
+      });
+
+      // Footer Policy Modals
+      document.querySelectorAll("[data-policy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-policy");
+          var info = POLICIES[key];
+          if (!info) return;
+          document.getElementById("policy-title").textContent = info.title;
+          document.getElementById("policy-body").textContent = info.body;
+          openOverlay(document.getElementById("policy-modal"), btn);
+        });
+      });
+
+      document.getElementById("policy-close").addEventListener("click", function () {
+        closeActiveOverlay(false);
+      });
+
+      // Expose store API for widget.js ("Add to cart", cart details, and opening cart)
+      window.TechNestStore = {
+        addToCart: addToCart,
+        getCart: function () {
+          return cart.slice();
+        },
+        openCart: function () {
+          cartView = "items";
+          renderCartDrawer();
+          openOverlay(
+            document.getElementById("cart-drawer"),
+            document.getElementById("btn-cart")
+          );
+        },
+        getProducts: function () {
+          return products.slice();
+        }
+      };
+
+      // Init
+      updateCartBadge();
+      fetch("/static/data/products.json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("Failed");
+          return r.json();
+        })
+        .then(function (data) {
+          products = Array.isArray(data.products) ? data.products : FALLBACK_PRODUCTS;
+          applyCategoryFromHash();
+        })
+        .catch(function () {
+          products = FALLBACK_PRODUCTS;
+          applyCategoryFromHash();
+        });
+    })();
+  </script>
+  <script src="/static/widget.js"></script>
+</body>
+</html>

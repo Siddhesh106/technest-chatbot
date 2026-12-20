@@ -1,0 +1,27 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*service-account*.json
+*credentials*.json
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Local SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# E2E raw screenshot outputs (curated screenshots live in docs/screenshots/)
+tests/e2e/screenshots/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
